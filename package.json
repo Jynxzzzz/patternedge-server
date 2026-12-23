@@ -1,0 +1,1 @@
+{"description":"PatternEdge Pro activation server: one code, one device, 7-day expiry","engines":{"node":">=18"},"main":"server.js","name":"patternedge-server","scripts":{"start":"node server.js"},"version":"1.0.0"}
