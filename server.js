@@ -58,6 +58,10 @@ const server = http.createServer(async (req, res) => {
     return json(res, 200, { valid: true, expiresAt: rec.expiresAt, msLeft: rec.expiresAt - now });
   }
 
+  if (url === '/' || url === '/index.html') {
+    try { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(fs.readFileSync(path.join(__dirname, 'index.html'))); }
+    catch { return json(res, 404, { error: 'app not uploaded yet' }); }
+  }
   if (url === '/health') return json(res, 200, { ok: true });
   json(res, 404, { error: 'not found' });
 });
