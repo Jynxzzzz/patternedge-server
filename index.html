@@ -113,17 +113,38 @@
     border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));
     box-shadow:0 14px 34px rgba(0,0,0,.35);transition:background .25s,border-color .25s}
   .pred .pred-kicker{font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .pred .pred-main{font-size:2.15rem;font-weight:900;line-height:1.2;margin:6px 0 4px;letter-spacing:-.01em}
-  .pred .pred-why{color:#d7e7f8;font-size:.95rem;line-height:1.5;margin:0 auto;max-width:44ch}
-  .pred.enter-small{border-color:rgba(47,155,255,.65);background:linear-gradient(180deg,rgba(47,155,255,.28),rgba(14,39,72,.9))}
-  .pred.enter-small .pred-main{color:#7cc4ff}
-  .pred.enter-big{border-color:rgba(255,138,42,.65);background:linear-gradient(180deg,rgba(255,138,42,.3),rgba(14,39,72,.9))}
-  .pred.enter-big .pred-main{color:#ffb066}
-  .pred.blocked{border-color:rgba(255,194,51,.65)}
-  .pred.blocked .pred-main{color:var(--amber);font-size:1.7rem}
-  .pred.done{border-color:rgba(16,217,138,.6)}
-  .pred.done .pred-main{color:var(--emerald);font-size:1.7rem}
-  .pred.skip .pred-main{color:#cfe4fb}
+  .pred .pred-main{font-size:3.4rem;font-weight:900;line-height:1.1;margin:8px 0 2px;letter-spacing:.01em}
+  .pred .pred-main .pred-num{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;
+    border-radius:50%;color:#fff;font-size:2.6rem;vertical-align:-14px;margin-left:10px;
+    box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 -6px 14px rgba(0,0,0,.25)}
+  .pred .pred-num.red{background:radial-gradient(circle at 32% 28%,#ff8fa3,#e8253f 65%)}
+  .pred .pred-num.green{background:radial-gradient(circle at 32% 28%,#5eeaa8,#07995c 65%)}
+  .pred .pred-num.violet{background:radial-gradient(circle at 32% 28%,#c99aff,#7b2ff2 65%)}
+  .pred-conf{font-size:1.02rem;font-weight:800;color:#fff;margin:10px 0 0}
+  .pred-conf span{color:var(--muted);font-weight:700}
+  .pred .pred-why{color:#d7e7f8;font-size:.92rem;line-height:1.55;margin:10px auto 0;max-width:48ch}
+  .prob-bar{display:flex;height:26px;border-radius:999px;overflow:hidden;margin:16px 0 6px;
+    border:1px solid var(--line);font-size:.78rem;font-weight:900}
+  .prob-bar .pb-small{background:linear-gradient(180deg,#3ea6ff,#1668c4);color:#fff;
+    display:flex;align-items:center;justify-content:center;min-width:64px;transition:width .4s}
+  .prob-bar .pb-big{background:linear-gradient(180deg,#ff9a3d,#e85d04);color:#fff;
+    display:flex;align-items:center;justify-content:center;min-width:64px;transition:width .4s}
+  .digit-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .digit-chip{background:rgba(8,26,49,.75);border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;font-size:.86rem;font-weight:800;color:#d7e7f8}
+  .digit-chip b{color:#fff;font-size:1rem}
+  .pred-badge{display:none;margin-top:14px;padding:11px 14px;border-radius:12px;font-weight:800;
+    font-size:.92rem;line-height:1.45;text-align:left}
+  .pred-badge.show{display:block}
+  .pred-badge.shift{background:rgba(255,194,51,.14);border:1px solid rgba(255,194,51,.6);color:#ffe9b0}
+  .pred-badge.lock{background:rgba(16,217,138,.14);border:1px solid rgba(16,217,138,.55);color:#b9f4dc}
+  .engine-box{background:#081a31;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    font-size:.86rem;line-height:1.5;color:var(--muted)}
+  .engine-box b{color:var(--text);display:block;font-size:.92rem;margin-bottom:2px}
+  .pred.is-small{border-color:rgba(47,155,255,.65);background:linear-gradient(180deg,rgba(47,155,255,.28),rgba(14,39,72,.9))}
+  .pred.is-small .pred-main{color:#7cc4ff}
+  .pred.is-big{border-color:rgba(255,138,42,.65);background:linear-gradient(180deg,rgba(255,138,42,.3),rgba(14,39,72,.9))}
+  .pred.is-big .pred-main{color:#ffb066}
   .last-result{display:none;margin-top:14px;padding:11px 14px;border-radius:12px;font-weight:800;font-size:.95rem}
   .last-result.show{display:block}
   .last-result.win{background:rgba(16,217,138,.15);color:#a9f2d2;border:1px solid rgba(16,217,138,.5)}
@@ -168,7 +189,8 @@
     header h1{font-size:1.42rem}
     .stats{grid-template-columns:repeat(2,1fr)}
     .action-row{grid-template-columns:1fr 1fr 1fr}
-    .pred .pred-main{font-size:1.85rem}
+    .pred .pred-main{font-size:2.7rem}
+    .pred .pred-main .pred-num{width:62px;height:62px;font-size:2.1rem;vertical-align:-11px}
     .pad button{min-height:58px;font-size:1.3rem}
   }
 </style>
@@ -188,7 +210,7 @@
   <!-- ============ PAID ACCESS GATE ============ -->
   <section id="gate" class="card" aria-label="Paid access">
     <h2>Get full access</h2>
-    <p class="sub">Selective ENTER signals, session guards, and balance tracking — unlocked with your personal access code.</p>
+    <p class="sub">BIG / SMALL + number prediction every round, session guards, and balance tracking — unlocked with your personal access code.</p>
     <div class="msg err" id="gateMsg" role="alert"></div>
     <div class="price-row">
       <span class="price">₹499</span>
@@ -251,17 +273,25 @@
       </div>
       <div class="msg err" id="balMsg" role="alert"></div>
       <div class="stats">
-        <div class="stat"><b id="statWL">0W / 0L</b><span>Entered</span></div>
+        <div class="stat"><b id="statWL">0W / 0L</b><span>Wins / Losses</span></div>
         <div class="stat"><b id="statAcc">—</b><span>Accuracy</span></div>
         <div class="stat"><b id="statProfit">₹0</b><span>Session P/L</span></div>
-        <div class="stat"><b id="statEntries">0 / 3</b><span>Entries</span></div>
+        <div class="stat"><b id="statEntries">—</b><span>Last 15</span></div>
       </div>
     </section>
 
-    <section class="pred skip" id="predCard" aria-live="polite">
-      <div class="pred-kicker" id="predKicker">Next signal</div>
-      <div class="pred-main" id="predMain">Add results to start</div>
-      <p class="pred-why" id="predWhy">Load the latest results below, then tap each new result as it comes.</p>
+    <section class="pred" id="predCard" aria-live="polite">
+      <div class="pred-kicker" id="predKicker">Next round prediction</div>
+      <div class="pred-main" id="predMain">BIG<span class="pred-num red">6</span></div>
+      <p class="pred-conf" id="predConf"></p>
+      <div class="prob-bar" aria-hidden="true">
+        <div class="pb-small" id="pbSmall">SMALL 50%</div>
+        <div class="pb-big" id="pbBig">BIG 50%</div>
+      </div>
+      <div class="digit-chips" id="digitChips"></div>
+      <p class="pred-why" id="predWhy"></p>
+      <div class="pred-badge shift" id="shiftBadge" role="alert"></div>
+      <div class="pred-badge lock" id="lockBadge"></div>
       <div class="last-result" id="lastResult"></div>
     </section>
 
@@ -271,12 +301,9 @@
           <label for="stakeInput">Flat stake (₹)</label>
           <input id="stakeInput" aria-label="Flat stake in rupees" type="number" inputmode="decimal" min="1" step="any" value="20" />
         </div>
-        <div>
-          <label for="modeSelect">Signal mode</label>
-          <select id="modeSelect" aria-label="Signal mode">
-            <option value="v3" selected>v3 — Selective (recommended)</option>
-            <option value="v2.1">v2.1 — Double + context</option>
-          </select>
+        <div class="engine-box" id="engineBox">
+          <b>Mathematical engine</b>
+          <span id="engineText">Ensemble of 8 models on 1,064 past results + your live taps, re-weighted every round by walk-forward accuracy.</span>
         </div>
       </div>
       <div style="margin-top:16px">
@@ -291,7 +318,7 @@
 
     <section class="card" aria-label="Enter new result">
       <h2>Tap each new result</h2>
-      <p class="sub">When the signal says ENTER, the next number you tap settles that entry. SKIP rounds cost nothing.</p>
+      <p class="sub">Place one flat stake on the prediction above, then tap the actual result — it scores WIN / LOSS, updates your balance, and the next prediction appears instantly.</p>
       <div class="pad" id="pad"></div>
       <div class="pad-legend">
         <span><span class="dot" style="background:#2f9bff"></span>0–4 = Small</span>
@@ -314,18 +341,18 @@
     <section class="card" aria-label="How to use">
       <h2>How to use</h2>
       <ol class="how">
-        <li><b>Add your balance</b> — it starts at ₹0 and only moves when you add or an entered signal settles.</li>
-        <li><b>Load the latest ~50 results</b> (oldest first), then tap each new result as it arrives.</li>
-        <li><b>ENTER</b> means the pattern qualified — place one flat stake. <b>SKIP</b> means wait; skipping is free and is where accuracy is protected.</li>
-        <li><b>v3 (default)</b> enters only on triple-follow (SSS/BBB), reversal after 4 or 6 same, or a clean 4-step alternation. Weak doubles are skipped — they were the biggest leak in testing.</li>
-        <li><b>Session guard:</b> max 3 entries, stops after 2 losses or at +1.92× stake profit. Then take a break and start a New Session with fresh results.</li>
-        <li><b>Whipsaw guard:</b> after a follow entry loses, the immediate opposite signal is skipped — no revenge flips.</li>
+        <li><b>Add your balance</b> — it starts at ₹0 and only moves when you add or a prediction settles.</li>
+        <li><b>Load the latest ~50 results</b> (oldest first) to sync with the live game, then tap each new result as it arrives. Every tap scores the prediction and gives the next one instantly.</li>
+        <li><b>Prediction = BIG / SMALL + number</b> (for example BIG 6 or SMALL 3), every round, with a confidence %. The number's colour follows the digit: even = red, odd = green, 0 and 5 also carry violet.</li>
+        <li><b>Mathematical engine:</b> 8 models — Markov size (order 1 &amp; 2), after-last-number conditionals, regime windows (last 10 / 20 / 50), alternation rate, and learned streak behaviour — trained on 1,064 past results plus your live taps. Models are re-weighted each round by walk-forward log-loss, so whichever model is actually working right now counts more.</li>
+        <li><b>Pattern-shift recalibration:</b> if your last-15 accuracy drops below 40% or you lose 3 of the last 5, the engine detects the pattern has changed, decays old history, switches weight to recent-window models, and shows a recalibration badge. That is also your cue to pause — when it stops working after profit, stopping protects the profit.</li>
+        <li><b>Profit lock:</b> at +1.92× stake session profit (or 2 session losses) a reminder appears. Take the break and start a New Session with fresh results instead of giving profit back.</li>
         <li><b>7-day, one-device access:</b> your code runs for 7 days on the device where you first enter it — remaining time shows at the top of the app. After 7 days, pay ₹499 again and DM proof on Telegram @J200104 for a new code.</li>
       </ol>
     </section>
 
     <div class="disclaimer">
-      <b>Paper practice only.</b> Past patterns do not guarantee accuracy or profit — every round is uncertain and no signal can promise wins. Never level up or chase losses; keep stakes flat and only use money you can afford to lose.
+      <b>Honest odds.</b> No algorithm can guarantee wins: BIG / SMALL starts at a 50% base rate and any single number at 10%, and past patterns do not force future results. The engine only tilts probabilities using measured history. Keep stakes flat, never level up or chase losses, lock profit when the reminder shows, and only use money you can afford to lose. Paper-practice first.
     </div>
 
     <div class="lock-row" id="lockRow">
@@ -373,7 +400,7 @@
 
   function freshState(){
     return {access:false,activation:null,hist:[],bal:0,w:0,l:0,sess:1,sProfit:0,sEntries:0,sLosses:0,
-            stake:20,mode:"v3",lastFollowLoss:null,undoStack:[],lastMsg:null};
+            stake:20,outcomes:[],exactHits:0,undoStack:[],lastMsg:null};
   }
   function loadState(){
     try{
@@ -383,6 +410,7 @@
       for(var k in d){ if(s[k] === undefined) s[k] = d[k]; }
       if(!Array.isArray(s.hist)) s.hist = [];
       if(!Array.isArray(s.undoStack)) s.undoStack = [];
+      if(!Array.isArray(s.outcomes)) s.outcomes = [];
       return s;
     }catch(e){ return freshState(); }
   }
@@ -452,78 +480,244 @@
     while(r<h.length && side(h[h.length-r])!==side(h[h.length-1-r])) r++;
     return r;
   }
-  function sessionDone(){
-    return S.sEntries>=3 || S.sLosses>=2 || S.sProfit >= S.stake*1.92;
+  /* ===== Mathematical prediction engine =====
+     Ensemble of 8 probabilistic models, each outputting P(Big):
+       1 Markov size order-1      5 regime window last-20
+       2 Markov size order-2      6 regime window last-50
+       3 after-last-number        7 alternation rate
+       4 regime window last-10    8 learned streak behaviour
+     Training data = embedded 1,064-result dataset + the user's live taps
+     (live taps weighted higher). Model weights come from walk-forward
+     log-loss: each model is replayed over recent rounds it had not seen,
+     and the models that actually predicted well count more.
+     Pattern-shift adaptation: if rolling accuracy collapses (last-15
+     below 40%, or 3 losses in the last 5), old history is decayed and
+     weight switches to recent-window models — the recalibration for
+     "it worked, then it stopped after profit".
+     Digit probabilities are computed inside the predicted size only. */
+  var MEGA_STR = "46359197957503642772728753683732169530461510414883574512300274296313869469887560312745952988086730827088199424682593042694800815712955435467734843150614980558055215663172659759112875533885691492853651074496537003356087647117907565780409879637525736601777784574899455470268774075543090701000977716054692375438160106473536670251212819449983874685151260921836650636911379563563675308191923474059998433885665457445449978195463296129900644381990266140848325127454223142647096994242941149820600724174127430306535383127253638084111998987308293952791842009282613045944407257313604688289381801374685452906502046976564233044377600961918599723360673599438152650096071716391539541098942351486274020690933436313294070588146355451043987788689615069795152750720239333003222368582127902797100157387439114712340900499612250742491285851342259181240098619126806722692987555559710668185020671526480616091727866922507582814200796989960156157417876547252183360852533339908028195587171556763454053737407433185750081100297259524786089781179280811948088141589277057116893816440080379942346";
+  var MEGA = MEGA_STR.split("").map(Number);
+  var MODEL_IDS = ["markov1","markov2","afterDigit","regime10","regime20","regime50","alternation","streak"];
+  var MODEL_LABEL = {markov1:"Markov size",markov2:"Markov pair",afterDigit:"after-number",
+    regime10:"last-10 regime",regime20:"last-20 regime",regime50:"last-50 regime",
+    alternation:"alternation",streak:"streak behaviour"};
+  var predCache = {key:null, val:null};
+
+  function last15Stats(){
+    var o = S.outcomes.slice(-15);
+    if(!o.length) return null;
+    var wins = o.reduce(function(a,b){return a+b;},0);
+    return {n:o.length, wins:wins, acc:wins/o.length};
+  }
+  function shiftActive(){
+    var o = S.outcomes;
+    if(o.length >= 5){
+      var losses5 = o.slice(-5).filter(function(x){return x===0;}).length;
+      if(losses5 >= 3) return true;
+    }
+    if(o.length >= 10){
+      var s = last15Stats();
+      if(s && s.acc < 0.40) return true;
+    }
+    return false;
+  }
+  function clampP(p){ return Math.min(0.98, Math.max(0.02, p)); }
+
+  /* P(Big) from one model. train = dataset, ctx = live prefix. */
+  function modelProb(id, train, ctx, shift){
+    var c = train.concat(ctx);
+    if(c.length < 3) return 0.5;
+    var last = c[c.length-1], lastSide = side(last);
+    var wm = shift ? 0.2 : 1;    /* dataset weight: decayed on shift */
+    var wl = shift ? 3 : 2;      /* live-tap weight */
+    function tw(i){ /* weight of transition c[i] -> c[i+1] */
+      if(i < train.length - 1) return wm;
+      var age = (c.length - 2) - i;
+      return wl * (shift ? Math.pow(0.92, Math.max(0, age)) : 1);
+    }
+    var i, w, big, tot;
+    if(id === "markov1" || id === "afterDigit"){
+      big = 0; tot = 0;
+      for(i = 0; i < c.length - 1; i++){
+        var match = (id === "markov1") ? side(c[i]) === lastSide : c[i] === last;
+        if(match){ w = tw(i); tot += w; if(side(c[i+1]) === "B") big += w; }
+      }
+      return clampP((big + 2) / (tot + 4));
+    }
+    if(id === "markov2"){
+      var p0 = side(c[c.length-2]), p1 = lastSide;
+      big = 0; tot = 0;
+      for(i = 0; i < c.length - 2; i++){
+        if(side(c[i]) === p0 && side(c[i+1]) === p1){
+          w = tw(i+1); tot += w; if(side(c[i+2]) === "B") big += w;
+        }
+      }
+      var raw = (big + 1) / (tot + 2);
+      var base = modelProb("markov1", train, ctx, shift);
+      var k = tot / (tot + 8); /* thin pair data blends back to order-1 */
+      return clampP(k * raw + (1 - k) * base);
+    }
+    if(id === "regime10" || id === "regime20" || id === "regime50"){
+      var n = id === "regime10" ? 10 : (id === "regime20" ? 20 : 50);
+      var win = c.slice(-n);
+      big = win.filter(function(x){return side(x) === "B";}).length;
+      return clampP((big + 1.5) / (win.length + 3));
+    }
+    if(id === "alternation"){
+      var sw = 0; tot = 0;
+      for(i = 0; i < c.length - 1; i++){
+        w = tw(i); tot += w;
+        if(side(c[i+1]) !== side(c[i])) sw += w;
+      }
+      var swP = (sw + 8) / (tot + 16);
+      return clampP(lastSide === "B" ? 1 - swP : swP);
+    }
+    /* streak: learned P(same side again | current run length) */
+    var r = 1;
+    while(r < c.length && side(c[c.length-1-r]) === lastSide) r++;
+    var rCap = Math.min(r, 5), same = 0; tot = 0; var run = 1;
+    for(i = 0; i < c.length - 1; i++){
+      if(i > 0) run = (side(c[i]) === side(c[i-1])) ? run + 1 : 1;
+      if(Math.min(run, 5) === rCap){
+        w = tw(i); tot += w;
+        if(side(c[i+1]) === side(c[i])) same += w;
+      }
+    }
+    var pSame = (same + 2) / (tot + 4);
+    return clampP(lastSide === "B" ? pSame : 1 - pSame);
+  }
+
+  /* Walk-forward log-loss weights: replay recent rounds, score each model
+     only on rounds after the data it was allowed to see. */
+  function ensembleWeights(shift){
+    var losses = {}, counts = 0, t, j, id, p, actualBig;
+    MODEL_IDS.forEach(function(m){ losses[m] = 0; });
+    if(S.hist.length >= 25){
+      var start = Math.max(10, S.hist.length - 80);
+      for(t = start; t < S.hist.length; t++){
+        var ctx = S.hist.slice(0, t);
+        actualBig = side(S.hist[t]) === "B";
+        for(j = 0; j < MODEL_IDS.length; j++){
+          id = MODEL_IDS[j];
+          p = modelProb(id, MEGA, ctx, shift);
+          losses[id] -= Math.log(actualBig ? p : 1 - p);
+        }
+        counts++;
+      }
+    }else{
+      for(t = MEGA.length - 80; t < MEGA.length; t++){
+        var train = MEGA.slice(0, t);
+        actualBig = side(MEGA[t]) === "B";
+        for(j = 0; j < MODEL_IDS.length; j++){
+          id = MODEL_IDS[j];
+          p = modelProb(id, train, [], shift);
+          losses[id] -= Math.log(actualBig ? p : 1 - p);
+        }
+        counts++;
+      }
+    }
+    var avg = {}, minAvg = Infinity;
+    MODEL_IDS.forEach(function(m){
+      avg[m] = losses[m] / Math.max(1, counts);
+      if(avg[m] < minAvg) minAvg = avg[m];
+    });
+    var boost = shift
+      ? {regime10:3, regime20:2, alternation:2, streak:2, markov1:1.5}
+      : {};
+    var weights = {}, sum = 0;
+    MODEL_IDS.forEach(function(m){
+      weights[m] = Math.exp(-10 * (avg[m] - minAvg)) * (boost[m] || 1);
+      sum += weights[m];
+    });
+    MODEL_IDS.forEach(function(m){ weights[m] /= sum; });
+    return weights;
+  }
+
+  /* Digit probabilities, constrained inside the predicted size.
+     Log-linear mix: after-last-number distribution + recent frequency
+     + missing-gap pressure. */
+  function digitProbs(predSide, shift){
+    var c = MEGA.concat(S.hist);
+    var last = c[c.length-1];
+    var wm = shift ? 0.2 : 1, wl = shift ? 3 : 2;
+    var after = [0,0,0,0,0,0,0,0,0,0], afterTot = 0, i, w;
+    for(i = 0; i < c.length - 1; i++){
+      if(c[i] === last){
+        w = i < MEGA.length - 1 ? wm : wl;
+        after[c[i+1]] += w; afterTot += w;
+      }
+    }
+    var freq = [0,0,0,0,0,0,0,0,0,0];
+    c.slice(-30).forEach(function(x){ freq[x]++; });
+    var gapScore = [], gapTot = 0;
+    for(var d = 0; d <= 9; d++){
+      var gap = 60;
+      for(i = c.length - 1; i >= 0; i--){ if(c[i] === d){ gap = c.length - 1 - i; break; } }
+      gapScore[d] = (1 - Math.exp(-Math.min(gap, 60) / 12)) + 0.05;
+      gapTot += gapScore[d];
+    }
+    var scores = [];
+    for(d = 0; d <= 9; d++){
+      var pAfter = (after[d] + 0.7) / (afterTot + 7);
+      var pFreq = (freq[d] + 0.5) / 35;
+      var pGap = gapScore[d] / gapTot;
+      scores[d] = 0.55 * Math.log(pAfter) + 0.30 * Math.log(pFreq) + 0.15 * Math.log(pGap);
+    }
+    var maxS = Math.max.apply(null, scores);
+    var exps = scores.map(function(s){ return Math.exp(s - maxS); });
+    var inSide = [];
+    for(d = 0; d <= 9; d++){ if(side(d) === predSide) inSide.push(d); }
+    var totIn = inSide.reduce(function(a, d){ return a + exps[d]; }, 0);
+    return inSide.map(function(d){ return {d:d, p:exps[d] / totIn}; })
+      .sort(function(a, b){ return b.p - a.p; });
   }
 
   function predict(){
-    var h=S.hist;
-    if(h.length<3){
-      return {enter:false,lean:null,kind:null,
-        main:"Add results to start",
-        why:"Load the latest results (50 is best), then tap each new result. Signals need at least 3 results of context."};
+    var shift = shiftActive();
+    var key = S.hist.length + "|" + S.hist.slice(-12).join("") + "|" +
+              (shift ? 1 : 0) + "|" + S.outcomes.length;
+    if(predCache.key === key) return predCache.val;
+    var weights = ensembleWeights(shift);
+    var probs = {}, pBig = 0, topModel = MODEL_IDS[0];
+    MODEL_IDS.forEach(function(m){
+      probs[m] = modelProb(m, MEGA, S.hist, shift);
+      pBig += weights[m] * probs[m];
+      if(weights[m] > weights[topModel]) topModel = m;
+    });
+    pBig = Math.min(0.70, Math.max(0.30, pBig));
+    var predSide = pBig >= 0.5 ? "B" : "S";
+    var conf = Math.max(pBig, 1 - pBig);
+    var agree = MODEL_IDS.filter(function(m){
+      return (probs[m] >= 0.5 ? "B" : "S") === predSide;
+    }).length;
+    var digits = digitProbs(predSide, shift);
+    var c = MEGA.concat(S.hist);
+    var lastDigit = c[c.length-1], lastSide = side(lastDigit);
+    var afterN = 0, afterBig = 0;
+    for(var i = 0; i < c.length - 1; i++){
+      if(c[i] === lastDigit){ afterN++; if(side(c[i+1]) === "B") afterBig++; }
     }
-    var last=side(h[h.length-1]), r=runLen(h), a=altLen(h), last10=h.slice(-10);
-    function cnt(s){ return last10.filter(function(n){return side(n)===s;}).length; }
-    var context = "Streak "+name(last)+" ×"+r+" · alternation "+a+" · last 10: Small "+cnt("S")+" / Big "+cnt("B")+".";
-
-    if(sessionDone()){
-      var whyDone = S.sProfit>=S.stake*1.92
-        ? "Profit target reached (+"+"₹"+money(S.sProfit)+"). Lock it in — don't give it back."
-        : (S.sLosses>=2 ? "2 entered losses — session stop hit. Chasing from here is how small losses grow."
-                        : "3 entries used this session.");
-      return {enter:false,lean:last,kind:null,done:true,
-        main:"Session complete ✓",
-        why:whyDone+" Take a break, load fresh results, then tap New Session."};
-    }
-
-    var pred=null, kind=null, why="";
-    if(S.mode==="v3"){
-      if(r===3){ pred=last; kind="triple"; why="Triple-follow: "+name(last)+" ×3 in a row."; }
-      else if(r===4||r===6){ pred=opp(last); kind="rev"+r; why="Reversal after "+r+"× "+name(last)+" — streak is stretched."; }
-      else if(a===4 && r===1){
-        if(S.sProfit>=0){ pred=opp(last); kind="alt4"; why="Clean alternation ×4 — continuation signal."; }
-        else return {enter:false,lean:opp(last),kind:null,
-          main:"SKIP — lean "+name(opp(last)),
-          why:"Alternation signal blocked: session profit is negative. Guard keeps you out. "+context};
-      }
-    }else{ /* v2.1 */
-      if(r===2 && cnt(last)>=6){ pred=last; kind="double"; why="Double-follow with context: "+name(last)+" "+cnt(last)+"/10 in last 10."; }
-      else if(r===2){
-        return {enter:false,lean:last,kind:null,
-          main:"SKIP — lean "+name(last),
-          why:"Double "+name(last)+" but context is weak ("+cnt(last)+"/10, need 6+). Weak doubles are skipped on purpose. "+context};
-      }
-      else if(r===4){ pred=opp(last); kind="rev4"; why="Reversal after 4× "+name(last)+" — streak is stretched."; }
-    }
-
-    if(pred && (kind==="double"||kind==="triple") && S.lastFollowLoss &&
-       S.lastFollowLoss.pred!==pred && (h.length - S.lastFollowLoss.at) < 3){
-      return {enter:false,lean:pred,kind:null,
-        main:"SKIP — whipsaw guard",
-        why:"Opposite follow signal right after a follow loss. No revenge, no instant flip — wait for a fresh signal. "+context};
-    }
-
-    if(pred){
-      if(S.bal < S.stake){
-        return {enter:false,blocked:true,lean:pred,kind:kind,
-          main:"Add balance to enter",
-          why:"Signal is ENTER "+name(pred)+" ("+why+") but balance ₹"+money(S.bal)+" is below your ₹"+money(S.stake)+" stake. Add balance above — entry is blocked until then."};
-      }
-      return {enter:true,lean:pred,kind:kind,
-        main:"ENTER "+name(pred),
-        why:why+" One flat ₹"+money(S.stake)+" — no levelling. "+context};
-    }
-
-    var lean = a>=3 ? opp(last) : last;
-    return {enter:false,lean:lean,kind:null,
-      main:"SKIP — lean "+name(lean),
-      why:"No qualified signal. Waiting is free and protects accuracy. "+context};
+    var afterPct = afterN ? Math.round((predSide === "B" ? afterBig : afterN - afterBig) / afterN * 100) : 50;
+    var r = runLen(S.hist.length ? S.hist : MEGA);
+    var synced = S.hist.length >= 3;
+    var why = (synced
+        ? "After " + lastDigit + ", " + name(predSide) + " came " + afterPct + "% of " + afterN + " times in the data. "
+        : "Load the latest ~50 results below to sync with the live game — until then this reads the dataset tail. ") +
+      agree + "/8 models agree · streak " + name(lastSide) + " ×" + r +
+      " · strongest model right now: " + MODEL_LABEL[topModel] + ".";
+    var val = {side:predSide, digit:digits[0].d, digits:digits, conf:conf, pBig:pBig,
+               why:why, shift:shift, agree:agree, synced:synced, lastDigit:lastDigit};
+    predCache = {key:key, val:val};
+    return val;
   }
 
   function snapshot(){
     return {bal:S.bal,w:S.w,l:S.l,sProfit:S.sProfit,sEntries:S.sEntries,sLosses:S.sLosses,
-            lastFollowLoss:S.lastFollowLoss,lastMsg:S.lastMsg};
+            outcomes:S.outcomes.slice(),exactHits:S.exactHits,lastMsg:S.lastMsg};
+  }
+  function colourName(d){
+    if(d===0||d===5) return (d%2===0?"red":"green")+" + violet";
+    return d%2===0 ? "red" : "green";
   }
 
   function tapNumber(n){
@@ -534,21 +728,29 @@
     S.hist.push(n);
     if(S.hist.length>300) S.hist = S.hist.slice(-300);
     var resultSide = side(n);
-    if(p.enter){
+    var win = resultSide === p.side;
+    var exact = n === p.digit;
+    if(exact) S.exactHits++;
+    S.outcomes.push(win ? 1 : 0);
+    if(S.outcomes.length>100) S.outcomes = S.outcomes.slice(-100);
+    if(win) S.w++; else S.l++;
+    var call = name(p.side).toUpperCase()+" "+p.digit;
+    var exactTxt = exact ? " EXACT NUMBER HIT!" : "";
+    if(S.bal >= S.stake){
       S.sEntries++;
-      if(resultSide===p.lean){
+      if(win){
         var gain = S.stake*0.96;
-        S.bal += gain; S.sProfit += gain; S.w++;
-        S.lastMsg = {cls:"win", text:"WIN +₹"+money(gain)+" — result "+n+" ("+name(resultSide)+") matched ENTER "+name(p.lean)+"."};
+        S.bal += gain; S.sProfit += gain;
+        S.lastMsg = {cls:"win", text:"WIN +₹"+money(gain)+" — result "+n+" ("+name(resultSide)+") matched "+call+"."+exactTxt};
       }else{
-        S.bal -= S.stake; S.sProfit -= S.stake; S.l++; S.sLosses++;
-        if(p.kind==="double"||p.kind==="triple"){
-          S.lastFollowLoss = {pred:p.lean, at:S.hist.length};
-        }
-        S.lastMsg = {cls:"loss", text:"LOSS −₹"+money(S.stake)+" — result "+n+" ("+name(resultSide)+") beat ENTER "+name(p.lean)+". Flat stake, no chasing."};
+        S.bal -= S.stake; S.sProfit -= S.stake; S.sLosses++;
+        S.lastMsg = {cls:"loss", text:"LOSS −₹"+money(S.stake)+" — result "+n+" ("+name(resultSide)+") beat "+call+". Flat stake, no chasing."};
       }
     }else{
-      S.lastMsg = {cls:"plain", text:"Result "+n+" ("+name(resultSide)+") recorded — no entry, ₹0 risked."};
+      S.lastMsg = {cls:win?"win":"loss", text:(win?"WIN":"LOSS")+" (paper — balance below ₹"+money(S.stake)+" stake, add balance to settle) — result "+n+" ("+name(resultSide)+") vs "+call+"."+exactTxt};
+    }
+    if(shiftActive()){
+      S.lastMsg.text += " Pattern shift detected — engine recalibrated to recent rounds; a pause is suggested.";
     }
     save(); render();
   }
@@ -578,17 +780,51 @@
     var profitEl = $("statProfit");
     profitEl.textContent = (S.sProfit>0?"+₹":S.sProfit<0?"−₹":"₹")+money(Math.abs(S.sProfit));
     profitEl.className = S.sProfit>0 ? "pos" : (S.sProfit<0 ? "neg" : "");
-    $("statEntries").textContent = S.sEntries+" / 3";
+    var l15 = last15Stats();
+    $("statEntries").textContent = l15 ? Math.round(l15.acc*100)+"% ("+l15.wins+"/"+l15.n+")" : "—";
     if(document.activeElement !== $("stakeInput")) $("stakeInput").value = S.stake;
-    $("modeSelect").value = S.mode;
 
     var p = predict(), card = $("predCard");
-    card.className = "pred " + (p.done ? "done" : p.blocked ? "blocked" :
-      p.enter ? (p.lean==="B" ? "enter-big" : "enter-small") : "skip");
-    $("predKicker").textContent = p.done ? "Session guard" : p.blocked ? "Entry blocked" :
-      p.enter ? "Qualified signal · "+(S.mode==="v3"?"v3":"v2.1") : "Next signal · "+(S.mode==="v3"?"v3":"v2.1");
-    $("predMain").textContent = p.main;
+    card.className = "pred " + (p.side==="B" ? "is-big" : "is-small");
+    $("predKicker").textContent = "Next round prediction";
+    var numCls = (p.digit===0||p.digit===5) ? "violet" : (p.digit%2===0 ? "red" : "green");
+    $("predMain").innerHTML = name(p.side).toUpperCase() +
+      '<span class="pred-num '+numCls+'">'+p.digit+'</span>';
+    $("predConf").innerHTML = Math.round(p.conf*100)+"% confidence <span>· " +
+      colourName(p.digit) + " · flat ₹"+money(S.stake)+
+      (S.exactHits ? " · exact hits: "+S.exactHits : "") + "</span>";
+    var bigPct = Math.round(p.pBig*100), smallPct = 100 - bigPct;
+    $("pbSmall").style.width = smallPct+"%";
+    $("pbSmall").textContent = "SMALL "+smallPct+"%";
+    $("pbBig").style.width = bigPct+"%";
+    $("pbBig").textContent = "BIG "+bigPct+"%";
+    $("digitChips").innerHTML = p.digits.slice(0,3).map(function(x,i){
+      return '<span class="digit-chip">'+(i===0?"Top number ":"")+"<b>"+x.d+"</b> "+Math.round(x.p*100)+"%</span>";
+    }).join("");
     $("predWhy").textContent = p.why;
+    var shiftBadge = $("shiftBadge");
+    if(p.shift){
+      shiftBadge.className = "pred-badge shift show";
+      shiftBadge.textContent = "Pattern shift detected — recalibrated. Recent accuracy dropped, so old history is decayed and recent-window models now lead. Suggested: pause, protect your profit, and resume with fresh results.";
+    }else{
+      shiftBadge.className = "pred-badge shift"; shiftBadge.textContent = "";
+    }
+    var lockBadge = $("lockBadge");
+    if(S.sProfit >= S.stake*1.92){
+      lockBadge.className = "pred-badge lock show";
+      lockBadge.textContent = "Profit lock: session is +₹"+money(S.sProfit)+". This is where profit usually gets given back — consider stopping here and starting a New Session later with fresh results.";
+    }else if(S.sLosses >= 2){
+      lockBadge.className = "pred-badge lock show";
+      lockBadge.textContent = "Session guard: 2 losses this session (session P/L ₹"+money(S.sProfit)+"). A break protects your balance — never level up to recover.";
+    }else if(S.bal < S.stake){
+      lockBadge.className = "pred-badge lock show";
+      lockBadge.textContent = "Balance ₹"+money(S.bal)+" is below your ₹"+money(S.stake)+" stake — predictions still show and score on paper; add balance above to settle for real.";
+    }else{
+      lockBadge.className = "pred-badge lock"; lockBadge.textContent = "";
+    }
+    $("engineText").textContent = p.shift
+      ? "Shift mode: recent-window models boosted, old history decayed. Weights re-checked by walk-forward log-loss every round."
+      : "Ensemble of 8 models on 1,064 past results + your live taps, re-weighted every round by walk-forward accuracy.";
     var lr = $("lastResult");
     if(S.lastMsg){ lr.className = "last-result show "+S.lastMsg.cls; lr.textContent = S.lastMsg.text; }
     else { lr.className = "last-result"; lr.textContent = ""; }
@@ -751,10 +987,6 @@
     if(v>0){ S.stake = v; } else { this.value = S.stake; }
     save(); render();
   });
-  $("modeSelect").addEventListener("change", function(){
-    S.mode = this.value; save(); render();
-  });
-
   /* ---- History loader ---- */
   $("loadHistoryBtn").addEventListener("click", function(){
     var digits = ($("historyInput").value.match(/[0-9]/g) || []).map(Number);
@@ -764,9 +996,8 @@
     }
     S.hist = digits.slice(-200);
     S.undoStack = [];
-    S.lastFollowLoss = null;
     S.lastMsg = {cls:"plain", text:"Loaded "+S.hist.length+" results. Now tap each new result as it comes."};
-    showMsg("historyMsg","Loaded "+S.hist.length+" results (oldest → newest). Signal updated below.","ok");
+    showMsg("historyMsg","Loaded "+S.hist.length+" results (oldest → newest). Prediction updated above.","ok");
     save(); render();
   });
 
@@ -792,19 +1023,19 @@
     if(snap){
       S.bal=snap.bal; S.w=snap.w; S.l=snap.l; S.sProfit=snap.sProfit;
       S.sEntries=snap.sEntries; S.sLosses=snap.sLosses;
-      S.lastFollowLoss=snap.lastFollowLoss;
+      S.outcomes=snap.outcomes||[]; S.exactHits=snap.exactHits||0;
     }
     S.lastMsg = {cls:"plain", text:"Undid result "+removed+" — balance and stats restored."};
     save(); render();
   });
   $("newSessionBtn").addEventListener("click", function(){
-    S.sess++; S.sProfit=0; S.sEntries=0; S.sLosses=0; S.lastFollowLoss=null;
+    S.sess++; S.sProfit=0; S.sEntries=0; S.sLosses=0;
     S.lastMsg = {cls:"plain", text:"Session "+S.sess+" started. Load fresh results for best context."};
     save(); render();
   });
   $("resetBtn").addEventListener("click", function(){
-    var keepAccess=S.access, keepActivation=S.activation, keepMode=S.mode, keepStake=S.stake;
-    S = freshState(); S.access=keepAccess; S.activation=keepActivation; S.mode=keepMode; S.stake=keepStake;
+    var keepAccess=S.access, keepActivation=S.activation, keepStake=S.stake;
+    S = freshState(); S.access=keepAccess; S.activation=keepActivation; S.stake=keepStake;
     $("historyInput").value=""; hideMsg("historyMsg"); hideMsg("balMsg");
     S.lastMsg = {cls:"plain", text:"Reset done — balance ₹0. Add balance and load fresh results."};
     save(); render();
